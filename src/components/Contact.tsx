@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Mail, MapPin, Send, CheckCircle, Phone } from 'lucide-react';
+import { Mail, MapPin, Send, CheckCircle, Phone, AlertCircle } from 'lucide-react';
+import emailjs from '@emailjs/browser';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -8,14 +9,50 @@ const Contact = () => {
     message: '',
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitted(true);
-    setTimeout(() => {
-      setIsSubmitted(false);
+    setIsLoading(true);
+    setError('');
+
+    try {
+      // EmailJS Configuration
+      const serviceID = 'service_v8e8aee';
+      const templateID = 'YOUR_TEMPLATE_ID'; // Replace with your actual template ID
+      const publicKey = 'YOUR_PUBLIC_KEY';   // Replace with your actual public key
+
+      const templateParams = {
+        from_name: formData.name,
+        from_email: formData.email,
+        message: formData.message,
+        to_email: 'pawanachyutanand@gmail.com',
+      };
+
+      await emailjs.send(serviceID, templateID, templateParams, publicKey);
+      
+      setIsSubmitted(true);
       setFormData({ name: '', email: '', message: '' });
-    }, 3000);
+      
+      setTimeout(() => {
+        setIsSubmitted(false);
+      }, 5000);
+    } catch (error) {
+      console.error('EmailJS Error:', error);
+      
+      // Fallback to mailto link
+      const subject = encodeURIComponent(`Portfolio Contact: Message from ${formData.name}`);
+      const body = encodeURIComponent(
+        `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+      );
+      const mailtoLink = `mailto:pawanachyutanand@gmail.com?subject=${subject}&body=${body}`;
+      
+      window.open(mailtoLink, '_blank');
+      setError('Opened your email client as backup. You can also contact me directly via email.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -146,12 +183,21 @@ const Contact = () => {
                   />
                 </div>
 
+                {error && (
+                  <div className="flex items-center gap-2 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+                    <AlertCircle className="w-4 h-4" />
+                    {error}
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  disabled={isSubmitted}
+                  disabled={isSubmitted || isLoading}
                   className={`w-full px-6 py-4 rounded-lg font-medium transition-all duration-300 flex items-center justify-center gap-2 ${
                     isSubmitted
                       ? 'bg-green-600 text-white'
+                      : isLoading
+                      ? 'bg-gray-400 text-white cursor-not-allowed'
                       : 'bg-blue-600 text-white hover:bg-blue-700 hover:shadow-lg'
                   }`}
                 >
@@ -159,6 +205,11 @@ const Contact = () => {
                     <>
                       <CheckCircle className="w-5 h-5" />
                       Message Sent!
+                    </>
+                  ) : isLoading ? (
+                    <>
+                      <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                      Sending...
                     </>
                   ) : (
                     <>

@@ -45,28 +45,43 @@ const Projects = () => {
     <section id="projects" className="py-20 bg-gray-50">
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 text-center">
-            Projects
-          </h2>
-          <div className="w-20 h-1 bg-blue-600 mx-auto mb-4"></div>
-          <p className="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
-            Here are some of my recent projects that showcase my skills and passion for development
-          </p>
+          <div className="text-center mb-16 animate-slide-up">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 bg-gradient-to-r from-gray-900 via-blue-900 to-gray-900 bg-clip-text text-transparent">
+              Projects
+            </h2>
+            <div className="w-24 h-1.5 bg-gradient-to-r from-blue-600 via-purple-600 to-teal-600 mx-auto mb-6 rounded-full animate-pulse"></div>
+            <p className="text-gray-600 text-lg max-w-3xl mx-auto leading-relaxed">
+              Here are some of my recent projects that showcase my skills and passion for development
+            </p>
+          </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project) => (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
+            {projects.map((project, index) => (
               <div
                 key={project.id}
-                className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group"
+                className={`bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group relative border border-gray-100 animate-slide-up h-full flex flex-col`}
+                style={{ animationDelay: `${index * 200}ms` }}
               >
-                <div className={`h-48 bg-gradient-to-br ${project.gradient} relative overflow-hidden`}>
-                  <div className="absolute inset-0 bg-black opacity-0 group-hover:opacity-10 transition-opacity"></div>
+                {/* Animated border gradient */}
+                <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-blue-500 via-purple-500 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 blur-sm"></div>
+                
+                {/* Enhanced gradient header with floating shapes */}
+                <div className={`h-52 bg-gradient-to-br ${project.gradient} relative overflow-hidden`}>
+                  {/* Floating animated shapes */}
+                  <div className="absolute top-4 right-4 w-16 h-16 bg-white/10 rounded-full animate-pulse"></div>
+                  <div className="absolute top-8 left-8 w-8 h-8 bg-white/20 rounded-full animate-bounce" style={{ animationDelay: '1s' }}></div>
+                  <div className="absolute bottom-8 right-8 w-12 h-12 bg-white/15 rounded-lg rotate-45 animate-spin" style={{ animationDuration: '8s' }}></div>
+                  
+                  {/* Glassmorphism overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent group-hover:from-black/40 transition-all duration-500"></div>
+                  
+                  {/* Enhanced action buttons */}
                   <div className="absolute bottom-4 left-4 right-4 flex gap-3">
                     <a
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-3 py-2 bg-white/90 backdrop-blur-sm rounded-lg text-sm font-medium text-gray-900 hover:bg-white transition-colors"
+                      className="flex items-center justify-center gap-2 px-4 py-2.5 bg-white/95 backdrop-blur-md rounded-xl text-sm font-medium text-gray-900 hover:bg-white transition-all duration-300 shadow-lg border border-white/20 flex-1"
                     >
                       <Github className="w-4 h-4" />
                       Code
@@ -76,7 +91,7 @@ const Projects = () => {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 px-3 py-2 bg-white/90 backdrop-blur-sm rounded-lg text-sm font-medium text-gray-900 hover:bg-white transition-colors"
+                        className="flex items-center justify-center gap-2 px-4 py-2.5 bg-white/95 backdrop-blur-md rounded-xl text-sm font-medium text-gray-900 hover:bg-white transition-all duration-300 shadow-lg border border-white/20 flex-1"
                       >
                         <ExternalLink className="w-4 h-4" />
                         Live
@@ -85,23 +100,30 @@ const Projects = () => {
                   </div>
                 </div>
 
-                <div className="p-6">
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">
+                {/* Enhanced content section */}
+                <div className="p-6 relative flex-1 flex flex-col">
+                  <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors duration-300">
                     {project.title}
                   </h3>
-                  <p className="text-gray-600 mb-4 text-sm leading-relaxed">
+                  <p className="text-gray-600 mb-6 text-sm leading-relaxed group-hover:text-gray-700 transition-colors duration-300 flex-1">
                     {project.description}
                   </p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.techStack.map((tech) => (
+                  
+                  {/* Enhanced tech stack badges */}
+                  <div className="flex flex-wrap gap-2 mt-auto">
+                    {project.techStack.map((tech, techIndex) => (
                       <span
                         key={tech}
-                        className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-medium"
+                        className="px-3 py-1.5 bg-gradient-to-r from-blue-50 to-indigo-50 text-blue-700 rounded-full text-xs font-medium border border-blue-100 hover:from-blue-100 hover:to-indigo-100 transition-colors duration-300 cursor-default"
+                        style={{ animationDelay: `${(index + techIndex) * 100}ms` }}
                       >
                         {tech}
                       </span>
                     ))}
                   </div>
+
+                  {/* Subtle decorative element */}
+                  <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-transparent to-blue-50 rounded-bl-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                 </div>
               </div>
             ))}

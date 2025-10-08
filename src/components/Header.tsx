@@ -1,4 +1,4 @@
-import { Code2, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 
 const Header = () => {
@@ -15,8 +15,10 @@ const Header = () => {
       <nav className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Code2 className="w-6 h-6 text-blue-600" />
-            <span className="text-xl font-bold text-gray-900">Portfolio</span>
+            <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-teal-500 rounded-lg flex items-center justify-center shadow-md">
+              <span className="text-white font-bold text-lg">PA</span>
+            </div>
+            <span className="text-xl font-bold text-gray-900">Pawan Achyutanand</span>
           </div>
 
           <div className="hidden md:flex items-center gap-8">

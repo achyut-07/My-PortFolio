@@ -1,15 +1,90 @@
-import { Github, Linkedin, Code } from 'lucide-react';
+import { Github, Linkedin } from 'lucide-react';
+import { useState, useEffect } from 'react';
 
 const Hero = () => {
-  const codingProfiles = [
-    { name: 'LeetCode', url: 'https://leetcode.com/u/achyutanand_07/', icon: Code },
-    { name: 'CodeChef', url: 'https://www.codechef.com/users/achyut07', icon: Code },
-    { name: 'Codeforces', url: 'https://codeforces.com/profile/achyutanandsingh9', icon: Code },
-    { name: 'GitHub', url: 'https://github.com/achyut-07', icon: Github },
+  // Typing Animation
+  const roles = [
+    "Aspiring Software Developer",
+    "DSA Programmer", 
+    "Web Developer",
+    "Competitive Programmer"
   ];
+  
+  const [currentRole, setCurrentRole] = useState(0);
+  const [currentText, setCurrentText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [typingSpeed, setTypingSpeed] = useState(150);
 
-  const socialLinks = [
-    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/pawanachyutanand/', icon: Linkedin },
+  useEffect(() => {
+    const handleTyping = () => {
+      const current = roles[currentRole];
+      
+      if (isDeleting) {
+        setCurrentText(current.substring(0, currentText.length - 1));
+        setTypingSpeed(75);
+      } else {
+        setCurrentText(current.substring(0, currentText.length + 1));
+        setTypingSpeed(150);
+      }
+
+      if (!isDeleting && currentText === current) {
+        setTimeout(() => setIsDeleting(true), 2000);
+      } else if (isDeleting && currentText === '') {
+        setIsDeleting(false);
+        setCurrentRole((prev) => (prev + 1) % roles.length);
+      }
+    };
+
+    const timer = setTimeout(handleTyping, typingSpeed);
+    return () => clearTimeout(timer);
+  }, [currentText, isDeleting, currentRole, typingSpeed, roles]);
+
+  // Custom Icons for Coding Platforms - Authentic designs
+  const PlatformIcon = ({ platform }: { platform: string }) => {
+    const iconProps = "w-5 h-5";
+    
+    switch (platform) {
+      case 'LeetCode':
+        return (
+          <svg className={iconProps} viewBox="0 0 24 24" fill="none">
+            <path d="M16.102 17.93l-2.697 2.607c-.466.467-1.111.662-1.823.662s-1.357-.195-1.824-.662l-4.332-4.363c-.467-.467-.702-1.15-.702-1.863s.235-1.357.702-1.824l4.319-4.38c.467-.467 1.125-.645 1.837-.645s1.357.195 1.823.662l2.697 2.606c.514.515 1.365.497 1.9-.038.535-.536.553-1.387.039-1.901l-2.609-2.636a5.055 5.055 0 0 0-2.445-1.337l2.467-2.503c.516-.514.498-1.366-.037-1.901-.535-.535-1.387-.552-1.902-.038l-10.1 10.101c-.981.982-1.494 2.337-1.494 3.835 0 1.498.513 2.895 1.494 3.875l4.347 4.361c.981.979 2.337 1.452 3.834 1.452s2.853-.512 3.835-1.494l2.609-2.637c.514-.514.496-1.365-.039-1.9s-1.386-.553-1.899-.039z" fill="#FFA116"/>
+            <path d="m20.811 13.01-10.49-10.49c-.435-.435-.435-1.14 0-1.576.436-.435 1.141-.435 1.576 0L21.387 10.433c.435.435.435 1.141 0 1.576-.435.436-1.141.436-1.576.001z" fill="#B3B3B3"/>
+          </svg>
+        );
+      case 'CodeChef':
+        return (
+          <svg className={iconProps} viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" fill="#5B4638"/>
+            <path d="M7.5 8.5c0-.828.672-1.5 1.5-1.5h6c.828 0 1.5.672 1.5 1.5v7c0 .828-.672 1.5-1.5 1.5H9c-.828 0-1.5-.672-1.5-1.5v-7z" fill="#FFFFFF"/>
+            <path d="M9.5 9.5h5v1h-5v-1zm0 2h5v1h-5v-1zm0 2h3v1h-3v-1z" fill="#5B4638"/>
+            <path d="M12 6c.414 0 .75-.336.75-.75S12.414 4.5 12 4.5s-.75.336-.75.75S11.586 6 12 6z" fill="#FF6B35"/>
+          </svg>
+        );
+      case 'Codeforces':
+        return (
+          <svg className={iconProps} viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="8" width="4" height="12" rx="1" fill="#1976D2"/>
+            <rect x="10" y="5" width="4" height="15" rx="1" fill="#1976D2"/>
+            <rect x="18" y="2" width="4" height="18" rx="1" fill="#1976D2"/>
+            <circle cx="4" cy="6" r="1.5" fill="#FF5722"/>
+            <circle cx="12" cy="3" r="1.5" fill="#4CAF50"/>
+            <circle cx="20" cy="1" r="1" fill="#FFC107"/>
+          </svg>
+        );
+      default:
+        return (
+          <svg className={iconProps} viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14.6 16.6l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4zm-5.2 0L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4z"/>
+          </svg>
+        );
+    }
+  };
+    const codingProfiles = [
+    { name: 'LeetCode', url: 'https://leetcode.com/u/achyutanand_07/' },
+    { name: 'CodeChef', url: 'https://www.codechef.com/users/achyut07' },
+    { name: 'Codeforces', url: 'https://codeforces.com/profile/achyutanandsingh9' },
+    { name: 'GitHub', url: 'https://github.com/achyut-07' },
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/pawanachyutanand/' },
   ];
 
   return (
@@ -27,50 +102,38 @@ const Hero = () => {
                 Hi, I'm <span className="text-blue-600">Pawan Achyutanand</span>
               </h1>
 
-              <p className="text-xl md:text-2xl text-gray-600 mb-8 animate-slide-up-delay-1">
-                Aspiring Software Developer | Competitive Programmer
-              </p>
+                          <p className="text-xl text-gray-600 mb-8">
+              <span className="inline-block min-w-0">
+                {currentText}
+                <span className="animate-pulse">|</span>
+              </span>
+            </p>
 
               <p className="text-lg text-gray-500 mb-12 max-w-2xl lg:max-w-none animate-slide-up-delay-2">
                 Passionate about solving complex problems through code and building innovative solutions that make a difference.
               </p>
 
               <div className="flex flex-wrap justify-center lg:justify-start gap-4 mb-8 animate-slide-up-delay-3">
-                {codingProfiles.map((profile) => {
-                  const Icon = profile.icon;
-                  return (
-                    <a
-                      key={profile.name}
-                      href={profile.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-5 py-3 bg-white border-2 border-gray-200 rounded-lg hover:border-blue-600 hover:shadow-lg transition-all duration-300 group"
-                    >
-                      <Icon className="w-5 h-5 text-gray-600 group-hover:text-blue-600 transition-colors" />
-                      <span className="font-medium text-gray-700 group-hover:text-blue-600 transition-colors">
-                        {profile.name}
-                      </span>
-                    </a>
-                  );
-                })}
-              </div>
-
-              <div className="flex justify-center lg:justify-start gap-4 animate-slide-up-delay-4">
-                {socialLinks.map((social) => {
-                  const Icon = social.icon;
-                  return (
-                    <a
-                      key={social.name}
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-12 h-12 flex items-center justify-center bg-white rounded-full border-2 border-gray-200 hover:border-blue-600 hover:shadow-lg transition-all duration-300 group"
-                      aria-label={social.name}
-                    >
-                      <Icon className="w-5 h-5 text-gray-600 group-hover:text-blue-600 transition-colors" />
-                    </a>
-                  );
-                })}
+                              {codingProfiles.map((profile, index) => (
+                <a
+                  key={index}
+                  href={profile.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center space-x-2 bg-white px-4 py-2 rounded-lg shadow-md hover:shadow-lg transition-shadow"
+                >
+                  {profile.name === 'GitHub' ? (
+                    <Github className="w-5 h-5 text-blue-600" />
+                  ) : profile.name === 'LinkedIn' ? (
+                    <Linkedin className="w-5 h-5 text-blue-600" />
+                  ) : (
+                    <div className="text-blue-600">
+                      <PlatformIcon platform={profile.name} />
+                    </div>
+                  )}
+                  <span className="text-gray-700">{profile.name}</span>
+                </a>
+              ))}
               </div>
             </div>
 

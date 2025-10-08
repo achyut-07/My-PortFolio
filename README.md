@@ -21,16 +21,19 @@ Welcome to my personal portfolio website! This showcases my skills, projects, an
 ## 🛠️ Featured Projects
 
 ### 1. AI Job Guide
+
 - **GitHub**: [Ai_Job_Guide](https://github.com/achyut-07/Ai_Job_Guide)
 - **Live Demo**: [ai-job-guide.vercel.app](https://ai-job-guide.vercel.app)
 - **Tech Stack**: React, Node.js, AI/ML, MongoDB
 
 ### 2. CFO Helper
+
 - **GitHub**: [CFO-Helper](https://github.com/achyut-07/CFO-Helper)
 - **Live Demo**: [cfo-helper-six.vercel.app](https://cfo-helper-six.vercel.app)
 - **Tech Stack**: React, Node.js, MongoDB, Chart.js
 
 ### 3. Fullstack Chat App
+
 - **GitHub**: [fullstack-chat-app-Deployment](https://github.com/achyut-07/fullstack-chat-app-Deployment)
 - **Live Demo**: [fullstack-chat-app-frontend-np9p.onrender.com](https://fullstack-chat-app-frontend-np9p.onrender.com/)
 - **Tech Stack**: React, Node.js, Socket.io, MongoDB
@@ -38,6 +41,7 @@ Welcome to my personal portfolio website! This showcases my skills, projects, an
 ## 💻 Tech Stack
 
 ### Programming Languages
+
 - JavaScript/TypeScript (90%)
 - Python (85%)
 - Java (80%)
@@ -45,6 +49,7 @@ Welcome to my personal portfolio website! This showcases my skills, projects, an
 - SQL (75%)
 
 ### Frameworks & Libraries
+
 - React (90%)
 - Node.js (85%)
 - Express (80%)
@@ -52,6 +57,7 @@ Welcome to my personal portfolio website! This showcases my skills, projects, an
 - Next.js (75%)
 
 ### Databases
+
 - MongoDB (85%)
 - PostgreSQL (80%)
 - MySQL (75%)
@@ -59,6 +65,7 @@ Welcome to my personal portfolio website! This showcases my skills, projects, an
 - Redis (70%)
 
 ### Tools & Technologies
+
 - Git & GitHub (90%)
 - Docker (75%)
 - AWS (70%)
@@ -75,28 +82,33 @@ Welcome to my personal portfolio website! This showcases my skills, projects, an
 This portfolio is built with **React + TypeScript + Vite + Tailwind CSS**.
 
 ### Prerequisites
+
 - Node.js (v16 or higher)
 - npm or yarn
 
 ### Installation
 
 1. Clone the repository
+
 ```bash
 git clone https://github.com/achyut-07/My-PortFolio.git
 cd My-PortFolio
 ```
 
 2. Install dependencies
+
 ```bash
 npm install
 ```
 
 3. Start the development server
+
 ```bash
 npm run dev
 ```
 
 4. Build for production
+
 ```bash
 npm run build
 ```
