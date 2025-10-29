@@ -1,13 +1,13 @@
-import { Github, Linkedin } from 'lucide-react';
+import { Github, Linkedin, ArrowDown, Code2, Star } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
 const Hero = () => {
   // Typing Animation
   const roles = [
-    "Aspiring Software Developer",
-    "DSA Programmer", 
-    "Web Developer",
-    "Competitive Programmer"
+    "Full Stack Developer",
+    "AI Enthusiast", 
+    "Problem Solver",
+    "Tech Innovator"
   ];
   
   const [currentRole, setCurrentRole] = useState(0);
@@ -87,72 +87,129 @@ const Hero = () => {
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/pawanachyutanand/' },
   ];
 
+  const scrollToProjects = () => {
+    const element = document.getElementById('projects');
+    element?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
-    <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-white to-cyan-50 pt-20">
-      <div className="container mx-auto px-6 py-20">
-        <div className="max-w-5xl mx-auto">
-          <div className="flex flex-col lg:flex-row items-center gap-12">
-            {/* Left side - Text content */}
-            <div className="flex-1 text-center lg:text-left">
-              <div className="inline-block mb-4 px-4 py-2 bg-blue-100 rounded-full text-blue-700 text-sm font-medium animate-fade-in">
-                Welcome to my portfolio
-              </div>
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden particles-bg">
+      {/* Gradient Background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-blue-50 to-cyan-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900"></div>
+      
+      {/* Floating Elements */}
+      <div className="absolute top-20 left-20 w-72 h-72 bg-blue-400/20 dark:bg-blue-600/20 rounded-full blur-3xl animate-float"></div>
+      <div className="absolute bottom-20 right-20 w-96 h-96 bg-cyan-400/20 dark:bg-cyan-600/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }}></div>
+      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-purple-400/10 dark:bg-purple-600/10 rounded-full blur-3xl animate-pulse-slow"></div>
 
-              <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-6 animate-slide-up">
-                Hi, I'm <span className="text-blue-600">Pawan Achyutanand</span>
-              </h1>
-
-                          <p className="text-xl text-gray-600 mb-8">
-              <span className="inline-block min-w-0">
-                {currentText}
-                <span className="animate-pulse">|</span>
+      <div className="container-custom section-padding relative z-10">
+        <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-20">
+          {/* Left side - Text content */}
+          <div className="flex-1 text-center lg:text-left space-y-8">
+            {/* Greeting */}
+            <div className="animate-fade-in">
+              <span className="inline-flex items-center gap-2 px-4 py-2 bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 border border-slate-200/50 dark:border-slate-700/50">
+                <Star className="w-4 h-4 text-yellow-500 fill-current" />
+                Available for opportunities
               </span>
+            </div>
+
+            {/* Main heading */}
+            <div className="animate-slide-up space-y-4">
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
+                <span className="block text-slate-900 dark:text-white">Hi, I'm</span>
+                <span className="block gradient-text">Pawan Achyutanand</span>
+              </h1>
+              
+              {/* Typing animation */}
+              <div className="h-16 flex items-center justify-center lg:justify-start">
+                <span className="text-2xl md:text-3xl text-slate-600 dark:text-slate-300 font-medium">
+                  {currentText}
+                  <span className="animate-pulse ml-1 text-blue-500">|</span>
+                </span>
+              </div>
+            </div>
+
+            {/* Description */}
+            <p className="text-lg md:text-xl text-slate-600 dark:text-slate-300 max-w-2xl animate-slide-up-delay-1 leading-relaxed">
+              Passionate about solving complex problems through code and building innovative solutions that make a difference in the digital world.
             </p>
 
-              <p className="text-lg text-gray-500 mb-12 max-w-2xl lg:max-w-none animate-slide-up-delay-2">
-                Passionate about solving complex problems through code and building innovative solutions that make a difference.
-              </p>
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start animate-slide-up-delay-2">
+              <button 
+                onClick={scrollToProjects}
+                className="btn-primary group"
+              >
+                <Code2 className="w-5 h-5" />
+                View My Work
+                <ArrowDown className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
+              </button>
+              
+              <a 
+                href="mailto:pawanachyutanand@gmail.com"
+                className="btn-secondary"
+              >
+                Get In Touch
+              </a>
+            </div>
 
-              <div className="flex flex-wrap justify-center lg:justify-start gap-4 mb-8 animate-slide-up-delay-3">
-                              {codingProfiles.map((profile, index) => (
+            {/* Social Links */}
+            <div className="flex justify-center lg:justify-start gap-6 animate-slide-up-delay-3">
+              {codingProfiles.map((profile, index) => (
                 <a
                   key={index}
                   href={profile.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center space-x-2 bg-white px-4 py-2 rounded-lg shadow-md hover:shadow-lg transition-shadow"
+                  className="group p-3 bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl rounded-2xl border border-slate-200/50 dark:border-slate-700/50 hover:border-blue-300 dark:hover:border-blue-600 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+                  style={{ animationDelay: `${index * 100}ms` }}
                 >
                   {profile.name === 'GitHub' ? (
-                    <Github className="w-5 h-5 text-blue-600" />
+                    <Github className="w-6 h-6 text-slate-600 dark:text-slate-300 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors" />
                   ) : profile.name === 'LinkedIn' ? (
-                    <Linkedin className="w-5 h-5 text-blue-600" />
+                    <Linkedin className="w-6 h-6 text-slate-600 dark:text-slate-300 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors" />
                   ) : (
-                    <div className="text-blue-600">
+                    <div className="text-slate-600 dark:text-slate-300 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                       <PlatformIcon platform={profile.name} />
                     </div>
                   )}
-                  <span className="text-gray-700">{profile.name}</span>
                 </a>
               ))}
-              </div>
             </div>
+          </div>
 
-            {/* Right side - Profile Photo */}
-            <div className="flex-shrink-0 animate-slide-up-delay-2">
-              <div className="relative">
-                <div className="w-80 h-80 rounded-full overflow-hidden border-8 border-white shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-105">
-                  <img 
-                    src="/Achyut%20Photo.jpg" 
-                    alt="Pawan Achyutanand" 
+          {/* Right side - Profile image */}
+          <div className="flex-1 flex justify-center lg:justify-end animate-slide-up-delay-1">
+            <div className="relative">
+              {/* Main image container */}
+              <div className="relative w-80 h-80 lg:w-96 lg:h-96">
+                {/* Gradient border */}
+                <div className="absolute inset-0 gradient-bg rounded-3xl animate-gradient"></div>
+                
+                {/* Image */}
+                <div className="absolute inset-2 bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-2xl">
+                  <img
+                    src="/Achyut%20Photo.jpg"
+                    alt="Pawan Achyutanand"
                     className="w-full h-full object-cover"
                   />
                 </div>
-                {/* Decorative elements */}
-                <div className="absolute -top-4 -right-4 w-24 h-24 bg-blue-100 rounded-full opacity-60 animate-pulse"></div>
-                <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-cyan-100 rounded-full opacity-40 animate-pulse" style={{animationDelay: '1s'}}></div>
+                
+                {/* Floating decorations */}
+                <div className="absolute -top-6 -right-6 w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl animate-float shadow-lg"></div>
+                <div className="absolute -bottom-6 -left-6 w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full animate-float shadow-lg" style={{ animationDelay: '1s' }}></div>
+                <div className="absolute top-1/4 -left-8 w-8 h-8 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-lg animate-float shadow-lg" style={{ animationDelay: '0.5s' }}></div>
               </div>
             </div>
           </div>
+        </div>
+      </div>
+      
+      {/* Scroll indicator */}
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <div className="w-6 h-10 border-2 border-slate-300 dark:border-slate-600 rounded-full flex justify-center">
+          <div className="w-1 h-3 bg-slate-400 dark:bg-slate-500 rounded-full mt-2 animate-pulse"></div>
         </div>
       </div>
     </section>

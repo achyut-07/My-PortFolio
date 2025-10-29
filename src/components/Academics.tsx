@@ -89,82 +89,115 @@ const Academics = () => {
   ];
 
   return (
-    <section id="academics" className="py-20 bg-white">
-      <div className="container mx-auto px-6">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 text-center">
-            Academics & Achievements
-          </h2>
-          <div className="w-20 h-1 bg-blue-600 mx-auto mb-12"></div>
+    <section id="academics" className="section-padding bg-slate-50 dark:bg-slate-900 relative overflow-hidden">
+      {/* Background decoration */}
+      <div className="absolute top-20 left-20 w-72 h-72 bg-emerald-400/10 dark:bg-emerald-600/10 rounded-full blur-3xl animate-float"></div>
+      <div className="absolute bottom-20 right-20 w-96 h-96 bg-violet-400/10 dark:bg-violet-600/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }}></div>
 
-          <div className="mb-16">
-            <div className="flex items-center gap-3 mb-8">
-              <GraduationCap className="w-8 h-8 text-blue-600" />
-              <h3 className="text-2xl font-bold text-gray-900">Education</h3>
+      <div className="container-custom relative z-10">
+        <div className="text-center mb-20 animate-slide-up">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+            <span className="text-slate-900 dark:text-white">Academics & </span>
+            <span className="gradient-text">Achievements</span>
+          </h2>
+          <p className="text-lg md:text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto leading-relaxed">
+            My educational journey and notable accomplishments in technology and competitive programming
+          </p>
+        </div>
+
+          <div className="mb-20 animate-slide-up" style={{ animationDelay: '200ms' }}>
+            <div className="flex items-center gap-4 mb-12">
+              <div className="p-3 bg-blue-500/10 dark:bg-blue-400/10 rounded-2xl backdrop-blur-sm border border-blue-200/20 dark:border-blue-400/20">
+                <GraduationCap className="w-8 h-8 text-blue-600 dark:text-blue-400" />
+              </div>
+              <h3 className="text-3xl font-bold text-slate-900 dark:text-white">Education</h3>
             </div>
-            <div className="space-y-6">
+            <div className="space-y-8">
               {education.map((edu, index) => (
                 <div
                   key={index}
-                  className="bg-gradient-to-br from-blue-50 to-cyan-50 p-6 rounded-xl border-l-4 border-blue-600 hover:shadow-lg transition-shadow"
+                  className="card-modern group hover:scale-[1.02] transition-all duration-500"
+                  style={{ animationDelay: `${300 + index * 100}ms` }}
                 >
-                  <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-3">
-                    <h4 className="text-xl font-bold text-gray-900">{edu.degree}</h4>
-                    <span className="text-blue-600 font-medium">{edu.period}</span>
-                  </div>
-                  <p className="text-gray-700 font-medium mb-2">{edu.institution}</p>
-                  <p className="text-gray-600 mb-2">{edu.description}</p>
-                  <div className="inline-block px-3 py-1 bg-blue-100 rounded-full text-blue-700 text-sm font-medium">
-                    GPA: {edu.gpa}
+                  <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-cyan-500/5 dark:from-blue-400/10 dark:to-cyan-400/10 rounded-3xl"></div>
+                  <div className="relative p-8">
+                    <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                      <h4 className="text-2xl font-bold text-slate-900 dark:text-white group-hover:gradient-text transition-all duration-300">{edu.degree}</h4>
+                      <span className="px-4 py-2 bg-blue-500/10 dark:bg-blue-400/20 text-blue-600 dark:text-blue-400 font-medium rounded-2xl border border-blue-200/30 dark:border-blue-400/30 mt-2 md:mt-0 inline-block">
+                        {edu.period}
+                      </span>
+                    </div>
+                    <p className="text-lg font-semibold text-slate-700 dark:text-slate-300 mb-3">{edu.institution}</p>
+                    <p className="text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">{edu.description}</p>
+                    <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-2xl font-medium shadow-lg shadow-blue-500/25">
+                      <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                      GPA: {edu.gpa}
+                    </div>
                   </div>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="mb-16">
-            <div className="flex items-center gap-3 mb-8">
-              <Trophy className="w-8 h-8 text-blue-600" />
-              <h3 className="text-2xl font-bold text-gray-900">Notable Achievements</h3>
+          <div className="mb-20 animate-slide-up" style={{ animationDelay: '400ms' }}>
+            <div className="flex items-center gap-4 mb-12">
+              <div className="p-3 bg-yellow-500/10 dark:bg-yellow-400/10 rounded-2xl backdrop-blur-sm border border-yellow-200/20 dark:border-yellow-400/20">
+                <Trophy className="w-8 h-8 text-yellow-600 dark:text-yellow-400" />
+              </div>
+              <h3 className="text-3xl font-bold text-slate-900 dark:text-white">Notable Achievements</h3>
             </div>
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid md:grid-cols-2 gap-8">
               {achievements.map((achievement, index) => {
                 const Icon = achievement.icon;
                 return (
                   <div
                     key={index}
-                    className={`${achievement.bg} p-6 rounded-xl hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1`}
+                    className="card-modern group hover:scale-105 transition-all duration-500"
+                    style={{ animationDelay: `${500 + index * 100}ms` }}
                   >
-                    <div className="mb-4">
-                      <Icon />
+                    <div className="p-8">
+                      <div className="flex items-center gap-4 mb-6">
+                        <div className="p-4 bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-700 dark:to-slate-800 rounded-2xl group-hover:scale-110 transition-transform duration-300">
+                          <Icon />
+                        </div>
+                        <div>
+                          <h4 className="text-xl font-bold text-slate-900 dark:text-white group-hover:gradient-text transition-all duration-300">
+                            {achievement.title}
+                          </h4>
+                          <p className="text-slate-600 dark:text-slate-400 mt-1">{achievement.description}</p>
+                        </div>
+                      </div>
+                      <div className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div className="h-full bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full animate-progress" style={{ width: '85%' }}></div>
+                      </div>
                     </div>
-                    <h4 className="text-lg font-bold text-gray-900 mb-2">
-                      {achievement.title}
-                    </h4>
-                    <p className="text-gray-600">{achievement.description}</p>
                   </div>
                 );
               })}
             </div>
           </div>
 
-          <div>
-            <div className="flex items-center gap-3 mb-8">
-              <BookOpen className="w-8 h-8 text-blue-600" />
-              <h3 className="text-2xl font-bold text-gray-900">Certifications</h3>
+          <div className="animate-slide-up" style={{ animationDelay: '600ms' }}>
+            <div className="flex items-center gap-4 mb-12">
+              <div className="p-3 bg-emerald-500/10 dark:bg-emerald-400/10 rounded-2xl backdrop-blur-sm border border-emerald-200/20 dark:border-emerald-400/20">
+                <BookOpen className="w-8 h-8 text-emerald-600 dark:text-emerald-400" />
+              </div>
+              <h3 className="text-3xl font-bold text-slate-900 dark:text-white">Certifications</h3>
             </div>
-            <div className="grid md:grid-cols-2 gap-4">
+            <div className="grid md:grid-cols-2 gap-6">
               {certifications.map((cert, index) => (
                 <div
                   key={index}
-                  className="flex items-start gap-3 p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                  className="card-modern group hover:scale-105 transition-all duration-500"
+                  style={{ animationDelay: `${700 + index * 100}ms` }}
                 >
-                  <div className="w-2 h-2 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
-                  <p className="text-gray-700 font-medium">{cert}</p>
+                  <div className="flex items-center gap-4 p-6">
+                    <div className="w-4 h-4 bg-gradient-to-r from-emerald-400 to-cyan-500 rounded-full flex-shrink-0 animate-pulse group-hover:scale-125 transition-transform duration-300"></div>
+                    <p className="text-slate-700 dark:text-slate-300 font-medium group-hover:text-slate-900 dark:group-hover:text-white transition-colors duration-300">{cert}</p>
+                  </div>
                 </div>
               ))}
             </div>
-          </div>
         </div>
       </div>
     </section>

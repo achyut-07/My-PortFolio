@@ -1,3 +1,4 @@
+import { ThemeProvider } from './contexts/ThemeContext';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -9,16 +10,18 @@ import Footer from './components/Footer';
 
 function App() {
   return (
-    <div className="min-h-screen bg-white">
-      <Header />
-      <Hero />
-      <About />
-      <Projects />
-      <Academics />
-      <Skills />
-      <Contact />
-      <Footer />
-    </div>
+    <ThemeProvider>
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors duration-500">
+        <Header />
+        <Hero />
+        <About />
+        <Projects />
+        <Academics />
+        <Skills />
+        <Contact />
+        <Footer />
+      </div>
+    </ThemeProvider>
   );
 }
 
